@@ -10,8 +10,11 @@ const axios = require('axios');
 const api = "http://localhost:18001";
 const apiSendMessage = "/api/v0/send-message-stateless";
 
-// Payload from DeSo Identity after using the /get-shared-secrets window API endpoint.
-const sharedSecret = "ccf9474d7578658e0c77adb7aea5cc9b61d3bccad5bddddd11e1850dfa4db059";
+// Read the shared secret returned by DeSo Identity from the local environment.
+const sharedSecret = process.env.DESO_SHARED_SECRET;
+if (!sharedSecret) {
+    throw new Error("Set DESO_SHARED_SECRET before running this example.");
+}
 // Public key of the sender (derived key holder).
 const senderPublicKey = "tBCKXyutsCWVbECXqE5zqP7NyGjmXg1SHkYJgKUsNujHfVF7GsVxzU";
 // Public key of the recipient.
